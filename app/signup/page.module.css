@@ -1,0 +1,139 @@
+.header {
+  margin: 4rem auto 1.5rem;
+  width: min(90%, 52rem);
+  color: var(--text);
+  text-align: center;
+}
+
+.header h1 {
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  margin: 0 0 0.75rem;
+}
+
+.highlight {
+  color: var(--accent);
+}
+
+.main {
+  width: 90%;
+  max-width: 45rem;
+  margin: 2rem auto 4rem;
+  color: var(--text);
+}
+
+.form {
+  background: rgba(255, 250, 242, 0.76);
+  padding: 2rem;
+  border-radius: 2rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+}
+
+.row p {
+  width: 100%;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.form input {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(109, 68, 48, 0.18);
+  background: rgba(255, 253, 249, 0.9);
+  font-size: 1rem;
+  font-family: var(--font-body), sans-serif;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: rgba(111, 29, 27, 0.48);
+  box-shadow: 0 0 0 4px rgba(111, 29, 27, 0.08);
+}
+
+.actions {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.actions button {
+  width: 100%;
+  padding: 0.9rem 2rem;
+  background: var(--accent);
+  border: none;
+  color: #fff8f0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.actions button:hover {
+  background: var(--accent-soft);
+}
+
+.toggle {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--text-soft);
+  font-size: 1rem;
+}
+
+.toggle a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.toggle a:hover {
+  color: var(--accent-soft);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .header {
+    margin: 2rem auto 3rem auto;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .main {
+    margin: 2rem auto;
+  }
+
+  .form {
+    padding: 1.25rem;
+    border-radius: 1.4rem;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form input,
+  .actions button {
+    font-size: 1rem;
+  }
+}

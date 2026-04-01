@@ -1,0 +1,19 @@
+.meals {
+  width: 90%;
+  max-width: 90rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  grid-gap: 2rem;
+  margin: 2rem auto 4rem;
+  list-style: none;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .meals {
+    width: calc(100% - 2rem);
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem auto 3rem;
+  }
+}

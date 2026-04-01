@@ -1,0 +1,21 @@
+.link {
+  text-decoration: none;
+  color: var(--text-soft);
+  font-weight: 700;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.link:hover,
+.link:active {
+  background: rgba(111, 29, 27, 0.08);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.active {
+  background: var(--accent);
+  color: #fff8f0;
+}

@@ -1,0 +1,19 @@
+.cta a {
+  display: inline-block;
+  margin-top: 1.4rem;
+  padding: 0.95rem 1.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff8f0;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 24px rgba(111, 29, 27, 0.18);
+}
+
+@media (max-width: 640px) {
+  .cta a {
+    width: 100%;
+    text-align: center;
+    padding: 0.8rem 1rem;
+  }
+}

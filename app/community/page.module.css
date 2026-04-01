@@ -1,0 +1,92 @@
+.header {
+  margin: 4rem auto 1.5rem;
+  width: min(90%, 70rem);
+  color: var(--text);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  margin: 0 0 0.75rem;
+}
+
+.highlight {
+  color: var(--accent);
+}
+
+.main {
+  width: 90%;
+  max-width: 70rem;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.main h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: var(--accent);
+}
+
+.perks {
+  list-style: none;
+  margin: 3rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.perks li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  background: rgba(255, 250, 242, 0.68);
+  border: 1px solid var(--border);
+  border-radius: 1.8rem;
+  box-shadow: var(--shadow);
+}
+
+.perks img {
+  width: 6.5rem;
+  height: 6.5rem;
+  object-fit: contain;
+}
+
+.perks p {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .header {
+    margin: 2.5rem auto 1.5rem;
+    font-size: 1rem;
+  }
+
+  .header h1,
+  .main h2 {
+    font-size: 2rem;
+  }
+
+  .perks {
+    grid-template-columns: 1fr;
+  }
+
+  .perks li {
+    gap: 1rem;
+  }
+
+  .perks img {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .perks p {
+    font-size: 1.1rem;
+  }
+}

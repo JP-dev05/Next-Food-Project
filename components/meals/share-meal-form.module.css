@@ -1,0 +1,105 @@
+.form {
+  max-width: 50rem;
+  padding: 2rem;
+  background: rgba(255, 250, 242, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.form input,
+.form textarea {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(109, 68, 48, 0.18);
+  background: rgba(255, 253, 249, 0.9);
+  font-size: 1.05rem;
+  font-family: var(--font-body), sans-serif;
+  color: var(--text);
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: rgba(111, 29, 27, 0.48);
+  box-shadow: 0 0 0 4px rgba(111, 29, 27, 0.08);
+  background-color: #fffdfa;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+}
+
+.row p {
+  width: 100%;
+}
+
+.actions {
+  text-align: right;
+}
+
+.actions button {
+  border: 0;
+  padding: 0.9rem 2rem;
+  background: var(--accent);
+  border: none;
+  color: #fff8f0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 12px 24px rgba(111, 29, 27, 0.18);
+}
+
+.actions button:hover,
+.actions button:focus {
+  background: var(--accent-soft);
+}
+
+.actions button:disabled,
+.actions button:hover:disabled,
+.actions button:focus:disabled {
+  background: #ccc;
+  color: #979797;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form {
+    padding: 1.2rem;
+    border-radius: 1.4rem;
+  }
+
+  .form input,
+  .form textarea {
+    font-size: 1rem;
+  }
+
+  .actions {
+    text-align: left;
+  }
+
+  .actions button {
+    width: 100%;
+    padding: 0.85rem 1rem;
+  }
+}
