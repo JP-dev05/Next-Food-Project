@@ -5,14 +5,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { login } from "@/lib/actions";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import InfoModal from "@/components/meals/info-modal";
 
-export default function LoginPage() {
-  const router = useRouter();
-  const { update } = useSession();
+function SuccessModal() {
   const searchParams = useSearchParams();
-
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
 
   useEffect(() => {
@@ -21,39 +18,48 @@ export default function LoginPage() {
     }
   }, [searchParams]);
 
+  return (
+    <InfoModal isOpen={isSuccessOpen}>
+      <div className={modalClasses.modalContent}>
+        <h2>Account Created!</h2>
+        <p>
+          Welcome to the community! Your account is ready. Please{" "}
+          <strong>log in</strong> to start sharing your meals.
+        </p>
+        <div className={modalClasses.modalActions}>
+          <button
+            onClick={() => setIsSuccessOpen(false)}
+            className={modalClasses.confirmBtn}
+          >
+            Okay, let&apos;s go!
+          </button>
+        </div>
+      </div>
+    </InfoModal>
+  );
+}
+
+export default function LoginPage() {
+  const router = useRouter();
+  const { update } = useSession();
+
   async function clientAction(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-
     const result = await login(formData);
 
     if (result.success) {
-      // 2. This tells Next.js to refresh the data without a full reload
       await update();
-      // 3. Move the user to the meals page
       router.push("/meals");
     }
   }
 
   return (
     <>
-      <InfoModal isOpen={isSuccessOpen}>
-        <div className={modalClasses.modalContent}>
-          <h2>Account Created!</h2>
-          <p>
-            Welcome to the community! Your account is ready. Please{" "}
-            <strong>log in</strong> to start sharing your meals.
-          </p>
-          <div className={modalClasses.modalActions}>
-            <button
-              onClick={() => setIsSuccessOpen(false)}
-              className={modalClasses.confirmBtn}
-            >
-              Okay, let&apos;s go!
-            </button>
-          </div>
-        </div>
-      </InfoModal>
+      <Suspense fallback={null}>
+        <SuccessModal />
+      </Suspense>
+
       <header className={classes.header}>
         <h1>
           Welcome Back to{" "}
